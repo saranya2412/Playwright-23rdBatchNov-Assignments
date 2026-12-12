@@ -20,15 +20,16 @@ test("Edit Individual", async ({ page }) => {
        await page.getByPlaceholder('Search apps or items...').waitFor({ state: 'visible' });
        await page.getByPlaceholder('Search apps or items...').fill('Individuals');
        await page.getByRole('link', { name: 'Individuals' }).click();
-       await expect(page.getByRole('link', { name: 'Kumar' , exact: true })).toBeVisible();
-       await page.getByRole('button', {name : 'Show more actions' , exact: true} ).click();
-       await page.locator('//div[@class = "forceActionLink"]').nth(0).click();
-       await page.getByRole('combobox', { name: 'Salutation --None--' }).selectOption('Mr');
+       await expect(page.locator('//a[@title="Kumar"]')).toBeVisible();
+       await page.getByRole('button', { name: 'Show Actions' }).click();
+       await page.locator('//a[@class = "highlightButton"]//div[@title = "Edit"]').click();
+       await page.locator('//a[@role = "combobox"]//span').first().click();
+       await page.locator('//a[@role = "option" and text() = "Mr."]').click();
        await page.getByRole('textbox', { name: 'First Name' }).fill('Saranya');
        await page.getByRole('button', { name: 'Save', exact: true }).click();
-     const Firstname = page.locator('//div[@class = "slds-media__body"]//div[@title = "Saranya Kumar"]');
-    await expect(Firstname).toBeVisible();
-    console.log("Individual Edited: " + await Firstname.textContent());
-    
+       const individual = page.getByRole('link', { name: 'Saranya Kumar' });
+
+       await expect(individual).toBeVisible();
+       console.log("Individual Edited: " + await individual.textContent());
 
 })
