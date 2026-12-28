@@ -1,0 +1,15 @@
+{
+ "TCNO": "TC01",
+ "username" : "DemoSalesManager",
+ "password" : "crmsfa",
+ "Company name" : "TestLeaf",
+ "First name" : "Saranya",
+ "Last name" : "V",
+ "Source" : "Direct Mail",
+ "Marketing Campaign" : "Demo Marketing Campaign",
+ "Industry" : "General Services",
+ "Preferred Currency" : "INR - Indian Rupee",
+ "Country" : "India",
+ "State/Province" : "TAMILNADU"
+
+}
